@@ -249,6 +249,18 @@ paths:
           schema:
             type: string
             format: email
+        - name: validation_strategy
+          in: query
+          required: false
+          description: "The validation strategy to use. Defaults to `accurate`. `fast` skips retry logic for speed. `thorough` waits longer for greylisted servers (5 min retry delay). `enhanced` adds post-validation heuristics for maximum accuracy."
+          schema:
+            type: string
+            enum:
+              - accurate
+              - fast
+              - thorough
+              - enhanced
+            default: accurate
       responses:
         "200":
           description: A successful response
