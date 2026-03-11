@@ -249,6 +249,18 @@ paths:
           schema:
             type: string
             format: email
+        - name: validation_strategy
+          in: query
+          required: false
+          description: "The validation strategy to use. Defaults to `accurate`. `fast` skips retry logic for speed. `thorough` waits longer for greylisted servers (5 min retry delay). `enhanced` adds post-validation heuristics for maximum accuracy."
+          schema:
+            type: string
+            enum:
+              - accurate
+              - fast
+              - thorough
+              - enhanced
+            default: accurate
       responses:
         "200":
           description: A successful response
@@ -316,7 +328,9 @@ paths:
                   enum:
                     - accurate
                     - fast
-                  description: The validation strategy to use for the batch.  Defaults to `accurate`.  Using `fast` will skip our internal backoff/retry logic and deeper validation strategy checks.  This is useful for when you want to validate a large number of emails quickly, but it may result in more false positives.
+                    - thorough
+                    - enhanced
+                  description: "The validation strategy to use for the batch. Defaults to `accurate`. `fast` skips retry logic for speed. `thorough` waits longer for greylisted servers (5 min retry delay). `enhanced` adds post-validation heuristics for maximum accuracy."
           application/x-www-form-urlencoded:
             schema:
               type: object
@@ -339,7 +353,9 @@ paths:
                   enum:
                     - accurate
                     - fast
-                  description: The validation strategy to use for the batch.  Defaults to `accurate`.  Using `fast` will skip our internal backoff/retry logic and deeper validation strategy checks.  This is useful for when you want to validate a large number of emails quickly, but it may result in more false positives.
+                    - thorough
+                    - enhanced
+                  description: "The validation strategy to use for the batch. Defaults to `accurate`. `fast` skips retry logic for speed. `thorough` waits longer for greylisted servers (5 min retry delay). `enhanced` adds post-validation heuristics for maximum accuracy."
 
       responses:
         "200":
